@@ -80,6 +80,7 @@ spec:
             - name: ssm-env
               mountPath: /work
 
+      terminationGracePeriodSeconds: 45
       containers:
         - name: app
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -91,6 +92,10 @@ spec:
               set -eu
               . /work/keycloak.env
               exec /opt/keycloak/bin/kc.sh start --optimized
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 15
           ports:
             - containerPort: 8080
               name: http
